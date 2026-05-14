@@ -15,8 +15,8 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class ContactoActivity extends AppCompatActivity {
 
-    LinearLayout layoutDireccion, layoutCorreo, layoutTelefono;
-    TextView btnReporte;
+    private LinearLayout layoutDireccion, layoutCorreo, layoutTelefono;
+    private TextView btnReporte;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

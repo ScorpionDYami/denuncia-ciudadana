@@ -1,10 +1,253 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".FormularioActivity">
+    android:background="#F9F9F9">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Nueva Denuncia Ciudadana"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#0F4C81"
+            android:layout_marginBottom="24dp"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginBottom="18dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Nombre del interesado:"
+                android:textColor="#222222"
+                android:textStyle="bold"
+                android:textSize="14sp"
+                android:layout_marginBottom="6dp"/>
+
+            <EditText
+                android:id="@+id/et_nombre"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:hint="Ej. Julio Nava"
+                android:inputType="textPersonName"
+                android:textSize="15sp"
+                android:paddingHorizontal="12dp"
+                android:textColor="#111111"
+                android:textColorHint="#7F8C8D"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginBottom="18dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Colonia de la problemática:"
+                android:textColor="#222222"
+                android:textStyle="bold"
+                android:textSize="14sp"
+                android:layout_marginBottom="6dp"/>
+
+            <Spinner
+                android:id="@+id/sp_colonia"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:paddingHorizontal="8dp"
+                android:background="#0F4C81"
+                android:entries="@array/colonias_array" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginBottom="18dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Dirección (Calle y Número):"
+                android:textColor="#222222"
+                android:textStyle="bold"
+                android:textSize="14sp"
+                android:layout_marginBottom="6dp"/>
+
+            <EditText
+                android:id="@+id/et_direccion"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:hint="Ej. Calle Mar Azul #20"
+                android:inputType="textPostalAddress"
+                android:textSize="15sp"
+                android:paddingHorizontal="12dp"
+                android:textColor="#111111"
+                android:textColorHint="#7F8C8D"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginBottom="18dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Número telefónico / Celular:"
+                android:textColor="#222222"
+                android:textStyle="bold"
+                android:textSize="14sp"
+                android:layout_marginBottom="6dp"/>
+
+            <EditText
+                android:id="@+id/et_celular"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:hint="Ej. 6221002760"
+                android:inputType="phone"
+                android:textSize="15sp"
+                android:paddingHorizontal="12dp"
+                android:textColor="#111111"
+                android:textColorHint="#7F8C8D"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginBottom="18dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Correo electrónico de contacto:"
+                android:textColor="#222222"
+                android:textStyle="bold"
+                android:textSize="14sp"
+                android:layout_marginBottom="6dp"/>
+
+            <EditText
+                android:id="@+id/et_correo"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:hint="Ej. julio.nava92307@potros.itson.edu.mx"
+                android:inputType="textEmailAddress"
+                android:textSize="15sp"
+                android:textColor="#111111"
+                android:textColorHint="#7F8C8D"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginBottom="18dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Tipo de reporte / Asunto:"
+                android:textColor="#222222"
+                android:textStyle="bold"
+                android:textSize="14sp"
+                android:layout_marginBottom="6dp"/>
+
+            <Spinner
+                android:id="@+id/sp_tipo_reporte"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:paddingHorizontal="8dp"
+                android:background="#0F4C81"
+                android:entries="@array/asuntos_array" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginBottom="22dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Descripción explícita del problema:"
+                android:textColor="#222222"
+                android:textStyle="bold"
+                android:textSize="14sp"
+                android:layout_marginBottom="6dp"/>
+
+            <EditText
+                android:id="@+id/et_descripcion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Ej. Está oscuro, no se ve bien por las noches porque la lámpara está rota..."
+                android:inputType="textMultiLine"
+                android:lines="4"
+                android:gravity="top"
+                android:textSize="15sp"
+                android:padding="12dp"
+                android:textColor="#111111"
+                android:textColorHint="#7F8C8D"/>
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Fotografía de evidencia:"
+            android:textColor="#222222"
+            android:textStyle="bold"
+            android:textSize="14sp"
+            android:layout_marginBottom="8dp"/>
+
+        <Button
+            android:id="@+id/btn_adjuntar_imagen"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="📸 SELECCIONAR IMAGEN DESDE GALERÍA"
+            android:backgroundTint="#5C6B73"
+            android:textColor="#FFFFFF"
+            android:layout_marginBottom="12dp"/>
+
+        <ImageView
+            android:id="@+id/img_previsualizacion"
+            android:layout_width="match_parent"
+            android:layout_height="160dp"
+            android:scaleType="centerInside"
+            android:src="@android:drawable/ic_menu_gallery"
+            android:layout_marginBottom="28dp"/>
+
+        <Button
+            android:id="@+id/btn_enviar_reporte"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:text="ENVIAR REPORTE OFICIAL"
+            android:textStyle="bold"
+            android:textSize="15sp"
+            android:backgroundTint="#0F4C81"
+            android:textColor="#FFFFFF"
+            android:layout_marginBottom="12dp"/>
+
+        <Button
+            android:id="@+id/btn_cancelar_reporte"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="CANCELAR"
+            android:textSize="14sp"
+            android:backgroundTint="#E0E0E0"
+            android:textColor="#333333"/>
+
+    </LinearLayout>
+</ScrollView>
