@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string-array name="colonias_array">
+        <item>Seleccionar colonia</item>
         <item>100 CASAS</item>
         <item>13 DE JULIO</item>
         <item>18 DE NOVIEMBRE</item>

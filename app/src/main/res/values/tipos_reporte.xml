@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string-array name="asuntos_array">
+        <item>Seleccionar asunto</item>
         <item>ALUMBRADO PÚBLICO</item>
         <item>ANIMALES CALLEJEROS O EN SITUACIÓN DE ABANDONO</item>
         <item>BACHES</item>

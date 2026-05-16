@@ -13,6 +13,8 @@ import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.Spinner;
 import android.widget.Toast;
+
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -30,11 +32,13 @@ import java.util.concurrent.Executors;
 public class FormularioActivity extends AppCompatActivity {
 
     private static final int PICK_IMAGE_REQUEST = 1;
+    private static final int TAKE_PHOTO_REQUEST = 2;
+    private static final int CAMERA_PERMISSION_CODE = 100; // Código para identificar la solicitud de permiso
     private EditText etNombre, etDireccion, etCelular, etCorreo, etdescripcion;
     private Spinner spColonia, spTipoReporte;
     private ImageView imgPrevisualizacion;
     private Button btnAdjuntar, btnEnviar, btnCancelar;
-    private String cadenaBase64 = "";
+    private String cadenaBase64 = null;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -56,8 +60,34 @@ public class FormularioActivity extends AppCompatActivity {
         btnAdjuntar.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
-                startActivityForResult(intent, PICK_IMAGE_REQUEST);
+                CharSequence[] opciones = {"Seleccionar de Galería", "Tomar Fotografía", "Cancelar"};
+
+                android.app.AlertDialog.Builder builder = new android.app.AlertDialog.Builder(FormularioActivity.this);
+                builder.setTitle("Adjuntar Evidencia");
+                builder.setItems(opciones, new android.content.DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(android.content.DialogInterface dialog, int item) {
+                        if (opciones[item].equals("Seleccionar de Galería")) {
+                            Intent intentGaleria = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+                            startActivityForResult(intentGaleria, PICK_IMAGE_REQUEST);
+
+                        } else if (opciones[item].equals("Tomar Fotografía")) {
+                            if (androidx.core.content.ContextCompat.checkSelfPermission(FormularioActivity.this,
+                                    android.Manifest.permission.CAMERA) == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+
+                                abrirCamaraNativa();
+
+                            } else {
+                                androidx.core.app.ActivityCompat.requestPermissions(FormularioActivity.this,
+                                        new String[]{android.Manifest.permission.CAMERA}, CAMERA_PERMISSION_CODE);
+                            }
+
+                        } else if (opciones[item].equals("Cancelar")) {
+                            dialog.dismiss();
+                        }
+                    }
+                });
+                builder.show();
             }
         });
 
@@ -79,17 +109,61 @@ public class FormularioActivity extends AppCompatActivity {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == PICK_IMAGE_REQUEST && resultCode == RESULT_OK && data != null && data.getData() != null) {
-            Uri uriImagen = data.getData();
-            try {
-                InputStream inputStream = getContentResolver().openInputStream(uriImagen);
-                Bitmap bitmap = BitmapFactory.decodeStream(inputStream);
-                imgPrevisualizacion.setImageBitmap(bitmap);
 
-                cadenaBase64 = convertirBitmapABase64(bitmap);
-            } catch (Exception e) {
-                e.printStackTrace();
-                Toast.makeText(this, "Error al procesar la fotografía", Toast.LENGTH_SHORT).show();
+        if (resultCode == RESULT_OK && data != null) {
+
+            // CASO 1: El usuario eligió foto desde la Galería
+            if (requestCode == PICK_IMAGE_REQUEST && data.getData() != null) {
+                Uri uriImagen = data.getData();
+                try {
+                    InputStream inputStream = getContentResolver().openInputStream(uriImagen);
+                    Bitmap bitmap = BitmapFactory.decodeStream(inputStream);
+
+                    imgPrevisualizacion.setImageBitmap(bitmap);
+                    cadenaBase64 = convertirBitmapABase64(bitmap);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    Toast.makeText(this, "Error al procesar la imagen de la galería", Toast.LENGTH_SHORT).show();
+                }
+            }
+
+            // CASO 2: El usuario tomó una fotografía con la Cámara
+            else if (requestCode == TAKE_PHOTO_REQUEST) {
+                Bundle extras = data.getExtras();
+                if (extras != null) {
+                    Bitmap bitmapCamara = (Bitmap) extras.get("data");
+
+                    if (bitmapCamara != null) {
+                        imgPrevisualizacion.setImageBitmap(bitmapCamara);
+                        cadenaBase64 = convertirBitmapABase64(bitmapCamara);
+                    }
+                } else {
+                    Toast.makeText(this, "No se pudo obtener la captura de la cámara.", Toast.LENGTH_SHORT).show();
+                }
+            }
+        }
+    }
+
+    private void abrirCamaraNativa() {
+        Intent intentCamara = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+        try {
+            startActivityForResult(intentCamara, TAKE_PHOTO_REQUEST);
+        } catch (Exception e) {
+            e.printStackTrace();
+            Toast.makeText(this, "Error al abrir la cámara física.", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+
+        if (requestCode == CAMERA_PERMISSION_CODE) {
+            if (grantResults.length > 0 && grantResults[0] == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+
+                abrirCamaraNativa();
+            } else {
+                Toast.makeText(this, "Se requiere el permiso de la cámara para tomar la fotografía.", Toast.LENGTH_LONG).show();
             }
         }
     }
